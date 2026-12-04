@@ -5,13 +5,13 @@
     "hash": "sha256-bM+6jmKf4UV3SMhATeZKkg5bCU1fg+LxnFjI/fJryNA="
   },
   "aarch64-linux": {
-    "version": "0.22.5.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-bin_0.22.5.1-1_arm64.deb",
-    "hash": "sha256-SLSCDvhNa3vhOCjVoBg+GiHV1pqhvsZBDQWm0g3/qQI="
+    "version": "0.22.6.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-bin_0.22.6.1-1_arm64.deb",
+    "hash": "sha256-KlvwG488Y62qBhuZ4qSKMAUv5S4jdnIpGFojEUmF5FU="
   },
   "x86_64-linux": {
-    "version": "0.22.5.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-bin_0.22.5.1-1_amd64.deb",
-    "hash": "sha256-JtcQveXPkQ7qlaGukKBdbu7PjPSIhecxM5c1Zio+fCk="
+    "version": "0.22.6.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-bin_0.22.6.1-1_amd64.deb",
+    "hash": "sha256-cS5heXGUdOhrI+XXTlLYG0vXVkUA8o3RyiTObzh8vrw="
   }
 }
