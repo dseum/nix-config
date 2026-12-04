@@ -38,6 +38,10 @@
         '';
         programs.ghostty.package = null;
         programs.man.generateCaches = false;
+        programs.ssh.includes = [
+          "~/.config/rex/ssh_config"
+          "~/.orbstack/ssh/config"
+        ];
         xdg.configFile."rex" = {
           source = config.lib.file.mkOutOfStoreSymlink (targetDir + "/modules/darwin/configs/rex");
           recursive = true;
