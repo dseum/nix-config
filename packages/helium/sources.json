@@ -1,17 +1,17 @@
 {
   "aarch64-darwin": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.6.1/helium_0.22.6.1_arm64-macos.dmg",
-    "hash": "sha256-bM+6jmKf4UV3SMhATeZKkg5bCU1fg+LxnFjI/fJryNA="
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.7.1/helium_0.22.7.1_arm64-macos.dmg",
+    "hash": "sha256-pDy7HP1OiicCqQ/O826jcVn47X5FCg+Hcjuu5wHZ+YM="
   },
   "aarch64-linux": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-bin_0.22.6.1-1_arm64.deb",
-    "hash": "sha256-KlvwG488Y62qBhuZ4qSKMAUv5S4jdnIpGFojEUmF5FU="
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.7.1/helium-bin_0.22.7.1-1_arm64.deb",
+    "hash": "sha256-bx2lM9p7TMRjkpFS9p5wIXfFfs15eHZ7ClYbFcfLcmE="
   },
   "x86_64-linux": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-bin_0.22.6.1-1_amd64.deb",
-    "hash": "sha256-cS5heXGUdOhrI+XXTlLYG0vXVkUA8o3RyiTObzh8vrw="
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.7.1/helium-bin_0.22.7.1-1_amd64.deb",
+    "hash": "sha256-K0TtB7suVOz61hq7zfG/cGYu7Am5GZ1VElRWwk27zHU="
   }
 }
