@@ -7,7 +7,7 @@ rex.action {
   name = "tab_new_next",
   title = "New Tab Next to Current",
   run = function(ctx)
-    if not ctx.session_id then
+    if not ctx.session_id or ctx.server then
       rex.client.queue("client.tab.new")
       return
     end
