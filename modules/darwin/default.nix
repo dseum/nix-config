@@ -75,6 +75,7 @@ in
     touchIdAuth = true;
   };
   services = {
+    openssh.enable = true;
     skhd.enable = true;
     yabai = {
       enable = true;
