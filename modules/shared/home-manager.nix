@@ -259,9 +259,40 @@
       enableDefaultConfig = false;
       extraOptionOverrides.KexAlgorithms = [
         "mlkem768x25519-sha256"
+        "mlkem768nistp256-sha256"
         "sntrup761x25519-sha512"
         "sntrup761x25519-sha512@openssh.com"
       ];
+      settings = {
+        "github.com".HostKeyAlgorithms = "ssh-ed25519";
+        "*" = {
+          CASignatureAlgorithms = [
+            "ssh-mldsa*"
+            "ecdsa-sha2-nistp384"
+          ];
+          Ciphers = [
+            "^aes256-gcm@openssh.com"
+            "chacha20-poly1305@openssh.com"
+            "aes256-ctr"
+          ];
+          HostKeyAlgorithms = [
+            "ssh-mldsa*-cert*"
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            "ssh-mldsa*"
+            "ecdsa-sha2-nistp384"
+          ];
+          MACs = [
+            "^hmac-sha2-512-etm@openssh.com"
+            "hmac-sha2-256-etm@openssh.com"
+          ];
+          PubkeyAcceptedAlgorithms = [
+            "ssh-mldsa*-cert*"
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            "ssh-mldsa*"
+            "ecdsa-sha2-nistp384"
+          ];
+        };
+      };
     };
     tmux = {
       enable = true;
