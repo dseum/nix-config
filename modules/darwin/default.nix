@@ -23,6 +23,7 @@ in
     ];
     systemPackages = sharedSystemPackages ++ [
       pkgs.appcleaner
+      pkgs.tailscale-gui
     ];
   };
   homebrew = {
