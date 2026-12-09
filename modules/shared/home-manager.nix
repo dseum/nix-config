@@ -258,39 +258,52 @@
       enable = true;
       enableDefaultConfig = false;
       extraOptionOverrides.KexAlgorithms = [
-        "mlkem768x25519-sha256"
+        "^mlkem768x25519-sha256"
         "mlkem768nistp256-sha256"
         "sntrup761x25519-sha512"
         "sntrup761x25519-sha512@openssh.com"
+        "ecdh-sha2-nistp384"
+        "ecdh-sha2-nistp521"
+        "diffie-hellman-group18-sha512"
+        "diffie-hellman-group16-sha512"
       ];
       settings = {
-        "github.com".HostKeyAlgorithms = "ssh-ed25519";
         "*" = {
-          CASignatureAlgorithms = [
-            "ssh-mldsa*"
-            "ecdsa-sha2-nistp384"
-          ];
+          CASignatureAlgorithms = "+ssh-mldsa*";
           Ciphers = [
             "^aes256-gcm@openssh.com"
             "chacha20-poly1305@openssh.com"
             "aes256-ctr"
           ];
           HostKeyAlgorithms = [
-            "ssh-mldsa*-cert*"
-            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            "^ssh-mldsa*-cert*"
             "ssh-mldsa*"
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
             "ecdsa-sha2-nistp384"
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com"
+            "ecdsa-sha2-nistp521"
+            "rsa-sha2-512-cert-v01@openssh.com"
+            "rsa-sha2-256-cert-v01@openssh.com"
+            "rsa-sha2-512"
+            "rsa-sha2-256"
           ];
           MACs = [
             "^hmac-sha2-512-etm@openssh.com"
             "hmac-sha2-256-etm@openssh.com"
           ];
           PubkeyAcceptedAlgorithms = [
-            "ssh-mldsa*-cert*"
-            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            "^ssh-mldsa*-cert*"
             "ssh-mldsa*"
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com"
             "ecdsa-sha2-nistp384"
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com"
+            "ecdsa-sha2-nistp521"
+            "rsa-sha2-512-cert-v01@openssh.com"
+            "rsa-sha2-256-cert-v01@openssh.com"
+            "rsa-sha2-512"
+            "rsa-sha2-256"
           ];
+          RequiredRSASize = 2048;
         };
       };
     };
