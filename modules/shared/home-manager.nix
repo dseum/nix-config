@@ -22,8 +22,14 @@
         model = "Gemini 4 Neon (High)";
         notifications = true;
         showFeedbackSurvey = false;
+        showThinking = true;
         showTips = false;
         toolPermission = "always-proceed";
+        usageIndicators = [
+          "context"
+          "quota"
+          "reset"
+        ];
         verbosity = "low";
       };
       skills = ./configs/agents/skills;
@@ -47,6 +53,7 @@
         };
         model = "claude-opus-5-5";
         modelSettings."claude-opus-5-5".effortLevel = "high";
+        spinnerTipsEnabled = false;
         tui = "fullscreen";
         extraKnownMarketplaces.svelte.source = {
           source = "github";
