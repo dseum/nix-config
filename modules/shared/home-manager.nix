@@ -80,7 +80,7 @@
           prevent_idle_sleep = true;
         };
         file_opener = "none";
-        model = "gpt-6.1-sol";
+        model = "gpt-6.2-sol";
         model_reasoning_effort = "high";
         model_reasoning_summary = "concise";
         model_verbosity = "low";
