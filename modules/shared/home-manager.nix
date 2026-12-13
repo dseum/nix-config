@@ -44,6 +44,7 @@
         review-abstractions = ./configs/agents/skills/review-abstractions;
         review-comments = ./configs/agents/skills/review-comments;
         review-workflows = ./configs/agents/skills/review-workflows;
+        socratic-tutor = ./configs/agents/skills/socratic-tutor;
         squash = ./configs/agents/skills/squash;
       };
       settings = {
@@ -108,6 +109,7 @@
         review-abstractions = ./configs/agents/skills/review-abstractions;
         review-comments = ./configs/agents/skills/review-comments;
         review-workflows = ./configs/agents/skills/review-workflows;
+        socratic-tutor = ./configs/agents/skills/socratic-tutor;
         squash = ./configs/agents/skills/squash;
       };
     };
