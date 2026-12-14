@@ -1,4 +1,6 @@
 {
+  config,
+  lib,
   self,
   pkgs,
   user,
@@ -13,6 +15,8 @@ in
     ./home-manager.nix
   ];
   environment = {
+    # babelfish mis-translates POSIX $PATH manipulation; fish handles REX_BIN_DIR natively
+    etc."fish/interactiveShellInit.fish".source = lib.mkForce pkgs.emptyFile;
     interactiveShellInit = ''
       if [ -n "$REX_BIN_DIR" ] && [ "''${PATH%%:*}" != "$REX_BIN_DIR" ]; then
         export PATH="$REX_BIN_DIR:$PATH"
@@ -61,13 +65,34 @@ in
   nix-homebrew = {
     inherit user;
     enable = true;
+    enableFishIntegration = false;
   };
   power.sleep = {
     computer = 20;
     display = 15;
   };
   programs = {
-    fish.enable = true;
+    fish = {
+      enable = true;
+      useBabelfish = true;
+      interactiveShellInit =
+        let
+          brewPrefix = config.homebrew.prefix;
+        in
+        ''
+          set --global --export HOMEBREW_PREFIX "${brewPrefix}"
+          set --global --export HOMEBREW_CELLAR "${brewPrefix}/Cellar"
+          set --global --export HOMEBREW_REPOSITORY "${brewPrefix}/Library/.homebrew-is-managed-by-nix"
+          fish_add_path --global --move --path "${brewPrefix}/bin" "${brewPrefix}/sbin"
+          if test -n "$MANPATH"
+            set --global --export MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
+          end
+          if not set --query INFOPATH
+            set INFOPATH ""
+          end
+          set --global --export INFOPATH "${brewPrefix}/share/info" $INFOPATH
+        '';
+    };
     zsh.enable = true;
   };
   security.pam.services.sudo_local = {

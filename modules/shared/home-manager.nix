@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   targetDir,
   ...
@@ -115,6 +116,7 @@
     };
     direnv = {
       enable = true;
+      enableFishIntegration = false;
       nix-direnv.enable = true;
       silent = true;
     };
@@ -133,12 +135,23 @@
           echo -n (set_color cyan -o)(prompt_pwd)\n(set_color normal)(set_color black -b white)" $USER "(set_color normal)(set_color white)" "(set_color normal)
         '';
       };
-      interactiveShellInit = ''
-        # General
-        set -g fish_key_bindings fish_vi_key_bindings
-        set -g fish_cursor_default block
-        set -g fish_cursor_insert block
-      '';
+      interactiveShellInit = lib.mkMerge [
+        ''
+          # General
+          set -g fish_key_bindings fish_vi_key_bindings
+          set -g fish_cursor_default block
+          set -g fish_cursor_insert block
+        ''
+        (lib.mkAfter ''
+          if not functions -q __direnv_export_eval
+            source ${
+              pkgs.runCommand "direnv-hook.fish" { } ''
+                ${lib.getExe config.programs.direnv.package} hook fish > $out
+              ''
+            }
+          end
+        '')
+      ];
     };
     ghostty = {
       enable = true;
