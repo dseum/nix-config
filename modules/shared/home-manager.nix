@@ -19,6 +19,7 @@
         altScreenMode = "always";
         artifactReviewPolicy = "always-proceed";
         colorScheme = "tokyo night";
+        editor = "nvim";
         enableTerminalSandbox = false;
         model = "Gemini 4 Neon (High)";
         notifications = true;
