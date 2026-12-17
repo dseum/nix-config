@@ -208,7 +208,7 @@ return {
       }
 
       for server_id, server_config in pairs(servers) do
-        local M = {}
+        local refreshed_inlay_hints = false
         vim.lsp.config(server_id,
           vim.tbl_deep_extend("keep", server_config, {
             capabilities = require("blink.cmp").get_lsp_capabilities(
@@ -220,20 +220,19 @@ return {
               end
             end,
             handlers = {
-              ["experimental/serverStatus"] = function(_, result, ctx, _)
-                if result.quiescent and not M.ran_once then
-                  for _, bufnr in
-                  ipairs(vim.lsp.get_buffers_by_client_id(ctx.client_id))
-                  do
-                    vim.lsp.inlay_hint.enable(false, {
-                      bufnr = bufnr,
-                    })
-                    vim.lsp.inlay_hint.enable(true, {
-                      bufnr = bufnr,
-                    })
-                  end
-                  M.ran_once = true
+              ["experimental/serverStatus"] = function(_, result, ctx)
+                if not result.quiescent or refreshed_inlay_hints then
+                  return
                 end
+                local client = vim.lsp.get_client_by_id(ctx.client_id)
+                if not client then
+                  return
+                end
+                for bufnr in pairs(client.attached_buffers) do
+                  vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
+                  vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                end
+                refreshed_inlay_hints = true
               end,
             },
             on_attach = function(client, bufnr)

@@ -5,7 +5,9 @@ return {
       "folke/tokyonight.nvim",
     },
     config = function()
+      local conditions = require("heirline.conditions")
       local utils = require("heirline.utils")
+      local severity = vim.diagnostic.severity
 
       local AlignBlock = {
         provider = "%=",
@@ -15,21 +17,18 @@ return {
       }
       local FilenameOrRecordingBlock = {
         init = function(self)
-          self.filename     = vim.api.nvim_buf_get_name(0)
-          self.recording    = vim.fn.reg_recording()
-          self.is_recording = require("heirline.conditions").is_active() and self.recording ~= ""
+          self.recording = vim.fn.reg_recording()
+          self.is_recording = conditions.is_active() and self.recording ~= ""
         end,
-        update = { "BufEnter", "BufModifiedSet", "RecordingEnter", "RecordingLeave" },
         provider = function(self)
-          if
-              self.is_recording then
+          if self.is_recording then
             return "@" .. self.recording
           end
-          local name = vim.fn.fnamemodify(self.filename, ":.")
+          local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
           if name == "" then
             name = "[No Name]"
           end
-          return "%<" .. name
+          return "%<" .. name:gsub("%%", "%%%%")
         end,
         hl = function(self)
           local base_bg = utils.get_highlight("StatusLine").bg
@@ -47,60 +46,33 @@ return {
       }
       local DiagnosticBlock = {
         init = function(self)
-          self.error = {
-            count = #vim.diagnostic.get(
-              0,
-              { severity = vim.diagnostic.severity.ERROR }
-            ),
-            symbol = "E",
-          }
-          self.warn = {
-            count = #vim.diagnostic.get(
-              0,
-              { severity = vim.diagnostic.severity.WARN }
-            ),
-            symbol = "W",
-          }
-          self.info = {
-            count = #vim.diagnostic.get(
-              0,
-              { severity = vim.diagnostic.severity.INFO }
-            ),
-            symbol = "I",
-          }
-          self.hint = {
-            count = #vim.diagnostic.get(
-              0,
-              { severity = vim.diagnostic.severity.HINT }
-            ),
-            symbol = "H",
-          }
+          self.counts = vim.diagnostic.count(0)
         end,
         update = { "DiagnosticChanged", "BufEnter" },
         {
           provider = function(self)
-            return self.error.symbol .. self.error.count
+            return "E" .. (self.counts[severity.ERROR] or 0)
           end,
           hl = { fg = "error", bg = utils.get_highlight("StatusLine").bg },
         },
         SpaceBlock,
         {
           provider = function(self)
-            return self.warn.symbol .. self.warn.count
+            return "W" .. (self.counts[severity.WARN] or 0)
           end,
           hl = { fg = "warning", bg = utils.get_highlight("StatusLine").bg },
         },
         SpaceBlock,
         {
           provider = function(self)
-            return self.info.symbol .. self.info.count
+            return "I" .. (self.counts[severity.INFO] or 0)
           end,
           hl = { fg = "info", bg = utils.get_highlight("StatusLine").bg },
         },
         SpaceBlock,
         {
           provider = function(self)
-            return self.hint.symbol .. self.hint.count
+            return "H" .. (self.counts[severity.HINT] or 0)
           end,
           hl = { fg = "hint", bg = utils.get_highlight("StatusLine").bg },
         },
