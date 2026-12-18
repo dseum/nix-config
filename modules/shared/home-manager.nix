@@ -21,7 +21,7 @@
         colorScheme = "tokyo night";
         editor = "nvim";
         enableTerminalSandbox = false;
-        model = "Gemini 4 Neon (High)";
+        model = "Gemini Neon (High)";
         notifications = true;
         showFeedbackSurvey = false;
         showThinking = true;
