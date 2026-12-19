@@ -11,6 +11,7 @@
   pkgs.cmake
   pkgs.cmake-format
   pkgs.curlFull
+  pkgs.elan
   pkgs.fd
   pkgs.gh
   pkgs.gnumake

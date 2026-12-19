@@ -247,6 +247,7 @@
         pkgs.dart
         pkgs.docker-compose-language-service
         pkgs.dockerfile-language-server
+        pkgs.elan
         pkgs.fish
         pkgs.gopls
         pkgs.go
@@ -273,6 +274,12 @@
         pkgs.vscode-langservers-extracted
         pkgs.yaml-language-server
         pkgs.zls
+      ];
+      extraWrapperArgs = [
+        "--suffix"
+        (if pkgs.stdenv.hostPlatform.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH" else "LD_LIBRARY_PATH")
+        ":"
+        (lib.makeLibraryPath [ pkgs.resvg ])
       ];
     };
     nix-index.enable = false;

@@ -207,6 +207,42 @@ return {
         zls = {},
       }
 
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          local bufnr = args.buf
+          if client and client:supports_method("textDocument/inlayHint", bufnr) then
+            vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+          end
+          vim.keymap.set(
+            "n",
+            "<leader>ca",
+            vim.lsp.buf.code_action,
+            { buffer = bufnr, desc = "[C]ode [A]ction" }
+          )
+          vim.keymap.set(
+            "n",
+            "gd",
+            vim.lsp.buf.definition,
+            { buffer = bufnr, desc = "[G]oto [D]efinition" }
+          )
+          vim.keymap.set(
+            "n",
+            "<c-k>",
+            vim.lsp.buf.signature_help,
+            { buffer = bufnr, desc = "Signature Documentation" }
+          )
+          if not client or client.name ~= "leanls" then
+            vim.keymap.set(
+              "n",
+              "K",
+              vim.lsp.buf.hover,
+              { buffer = bufnr, desc = "Hover Documentation" }
+            )
+          end
+        end,
+      })
+
       for server_id, server_config in pairs(servers) do
         local refreshed_inlay_hints = false
         vim.lsp.config(server_id,
@@ -235,37 +271,6 @@ return {
                 refreshed_inlay_hints = true
               end,
             },
-            on_attach = function(client, bufnr)
-              if client.server_capabilities.inlayHintProvider then
-                vim.lsp.inlay_hint.enable(true, {
-                  bufnr = bufnr,
-                })
-              end
-              vim.keymap.set(
-                "n",
-                "<leader>ca",
-                vim.lsp.buf.code_action,
-                { desc = "[C]ode [A]ction" }
-              )
-              vim.keymap.set(
-                "n",
-                "gd",
-                vim.lsp.buf.definition,
-                { desc = "[G]oto [D]efinition" }
-              )
-              vim.keymap.set(
-                "n",
-                "<c-k>",
-                vim.lsp.buf.signature_help,
-                { desc = "Signature Documentation" }
-              )
-              vim.keymap.set(
-                "n",
-                "K",
-                vim.lsp.buf.hover,
-                { desc = "Hover Documentation" }
-              )
-            end,
           })
         )
         vim.lsp.enable(server_id)
@@ -322,6 +327,19 @@ return {
         lsp_format = "fallback",
       },
     },
+  },
+  {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    init = function()
+      ---@type lean.Config
+      vim.g.lean_config = {
+        mappings = true,
+      }
+    end,
   },
   {
     "folke/lazydev.nvim",
