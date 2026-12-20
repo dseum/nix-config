@@ -44,6 +44,18 @@ in
       upgrade = true;
     };
   };
+  # FIXME: Work around org.nixos.activate-system aborting on TCC App Management at boot before applying hidutil
+  launchd.user.agents.user-key-mapping = lib.mkIf config.system.keyboard.enableKeyMapping {
+    serviceConfig = {
+      ProgramArguments = [
+        "/usr/bin/hidutil"
+        "property"
+        "--set"
+        (builtins.toJSON { UserKeyMapping = config.system.keyboard.userKeyMapping; })
+      ];
+      RunAtLoad = true;
+    };
+  };
   networking = {
     knownNetworkServices = [
       "Wi-Fi"
