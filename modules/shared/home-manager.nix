@@ -76,7 +76,6 @@
       settings = {
         approval_policy = "never";
         check_for_update_on_startup = false;
-        cli_auth_credentials_store = "keyring";
         feedback.enabled = false;
         features = {
           memories = true;
