@@ -24,8 +24,8 @@ shared-packages
     '';
   })
   pkgs.docker-compose
-  pkgs.llvmPackages_20.clang-tools
-  pkgs.llvmPackages_20.clangWithLibcAndBasicRtAndLibcxx
+  pkgs.llvmPackages_23.clang-tools
+  pkgs.llvmPackages_23.clangWithLibcAndBasicRtAndLibcxx
   (pkgs.writeShellScriptBin "pbcopy" ''
     exec ${pkgs.wl-clipboard}/bin/wl-copy "$@"
   '')
