@@ -16,6 +16,15 @@ in
   console.useXkbConfig = true;
   boot = {
     consoleLogLevel = 0;
+    kernelModules = [ "tcp_bbr" ];
+    kernel.sysctl = {
+      "net.core.default_qdisc" = "fq";
+      "net.ipv4.tcp_congestion_control" = "bbr";
+      "vm.page-cluster" = 0;
+      "vm.swappiness" = 100;
+      "vm.watermark_boost_factor" = 0;
+      "vm.watermark_scale_factor" = 125;
+    };
     loader = {
       efi.canTouchEfiVariables = true;
       timeout = null;
@@ -71,6 +80,7 @@ in
     automatic-timezoned.enable = true;
     desktopManager.gnome.enable = true;
     displayManager.gdm.enable = true;
+    fwupd.enable = true;
     printing.enable = true;
     pipewire = {
       enable = true;
@@ -85,6 +95,7 @@ in
       options = "caps:escape";
     };
   };
+  systemd.services.NetworkManager-wait-online.enable = false;
   time.timeZone = lib.mkForce null;
   users.users.${user} = {
     extraGroups = [
@@ -96,4 +107,9 @@ in
     shell = pkgs.zsh;
   };
   virtualisation.docker.enable = true;
+  zramSwap = {
+    algorithm = "zstd";
+    enable = true;
+    memoryPercent = 25;
+  };
 }
