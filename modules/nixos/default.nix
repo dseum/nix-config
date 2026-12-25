@@ -64,7 +64,6 @@ in
       enable = true;
       polkitPolicyOwners = [ user ];
     };
-    dconf.enable = true;
     nix-ld.enable = true;
     zsh.enable = true;
   };
@@ -73,7 +72,6 @@ in
     desktopManager.gnome.enable = true;
     displayManager.gdm.enable = true;
     printing.enable = true;
-    pulseaudio.enable = false;
     pipewire = {
       enable = true;
       alsa = {
@@ -82,12 +80,9 @@ in
       };
       pulse.enable = true;
     };
-    xserver = {
-      enable = true;
-      xkb = {
-        layout = "us";
-        options = "caps:escape";
-      };
+    xserver.xkb = {
+      layout = "us";
+      options = "caps:escape";
     };
   };
   time.timeZone = lib.mkForce null;
