@@ -217,9 +217,15 @@
     git = {
       enable = true;
       settings = {
+        checkout.workers = 0;
         core = {
           autocrlf = "input";
           editor = "nvim";
+        };
+        feature.manyFiles = true;
+        fetch = {
+          parallel = 0;
+          writeCommitGraph = true;
         };
         init.defaultBranch = "main";
         pull.rebase = true;
