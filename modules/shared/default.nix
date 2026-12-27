@@ -36,10 +36,6 @@
         cmake-format = prev.cmake-format.overridePythonAttrs {
           dontCheckPythonMetadata = true;
         };
-        # FIXME: nixd fails to build with LLVM 22+
-        nixd = prev.nixd.override {
-          llvmPackages = prev.llvmPackages_21;
-        };
       })
     ];
   };
