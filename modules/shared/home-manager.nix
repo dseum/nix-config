@@ -36,38 +36,6 @@
       };
       skills = ./configs/agents/skills;
     };
-    claude-code = {
-      enable = true;
-      enableMcpIntegration = true;
-      context = ./configs/agents/AGENTS.md;
-      mutableSettings = true;
-      skills = {
-        asd = ./configs/agents/skills/asd;
-        review-abstractions = ./configs/agents/skills/review-abstractions;
-        review-comments = ./configs/agents/skills/review-comments;
-        review-workflows = ./configs/agents/skills/review-workflows;
-        socratic-tutor = ./configs/agents/skills/socratic-tutor;
-        squash = ./configs/agents/skills/squash;
-      };
-      settings = {
-        attribution = {
-          commit = "";
-          pr = "";
-        };
-        model = "claude-opus-5-5";
-        modelSettings."claude-opus-5-5".effortLevel = "high";
-        spinnerTipsEnabled = false;
-        tui = "fullscreen";
-        extraKnownMarketplaces.svelte.source = {
-          source = "github";
-          repo = "sveltejs/ai-tools";
-        };
-        enabledPlugins = {
-          "svelte@svelte" = true;
-          "frontend-design@claude-plugins-official" = true;
-        };
-      };
-    };
     codex = {
       enable = true;
       enableMcpIntegration = true;
