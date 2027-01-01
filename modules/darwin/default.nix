@@ -79,12 +79,6 @@ in
     enable = true;
     enableFishIntegration = false;
   };
-  nixpkgs.overlays = [
-    (_final: prev: {
-      # FIXME: lldb 23 fails on Darwin because `xcrun codesign` cannot find `codesign`
-      lldb = prev.lldb_22;
-    })
-  ];
   power.sleep = {
     computer = 20;
     display = 15;

@@ -29,15 +29,7 @@
   };
   nixpkgs = {
     config.allowUnfree = true;
-    overlays = [
-      nix-vscode-extensions.overlays.default
-      (_final: prev: {
-        # FIXME: cmake-format fails pythonMetadataCheckPhase due to cmakelang metadata name
-        cmake-format = prev.cmake-format.overridePythonAttrs {
-          dontCheckPythonMetadata = true;
-        };
-      })
-    ];
+    overlays = [ nix-vscode-extensions.overlays.default ];
   };
   fonts.packages = [
     pkgs.ibm-plex

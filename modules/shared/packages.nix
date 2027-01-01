@@ -3,7 +3,7 @@
   pkgs.bottom
   (pkgs.ccache.overrideAttrs (
     pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-      # ccache's test inputs currently include Linux-only elfutils.
+      # FIXME: ccache tests fail on Darwin under Clang 23 (test.base, test.direct, test.hardlink).
       doCheck = false;
     }
   ))

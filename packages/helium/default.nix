@@ -149,7 +149,7 @@ let
     libgbm
     nspr
     nss
-    (libopus.override { withCustomModes = true; })
+    libopus
     pango
     pciutils
     pipewire
