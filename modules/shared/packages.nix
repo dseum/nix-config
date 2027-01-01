@@ -27,7 +27,7 @@
   pkgs.nodejs_26
   pkgs.opam
   (pkgs.pnpm_11.override { nodejs-slim = pkgs.nodejs-slim_26; })
-  pkgs.python313
+  pkgs.python314
   pkgs.qemu
   pkgs.R
   pkgs.ripgrep

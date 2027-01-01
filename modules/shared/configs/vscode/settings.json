@@ -151,7 +151,7 @@
   "prettier.semi": false,
   "prettier.singleQuote": true,
   "problems.decorations.enabled": false,
-  "python.defaultInterpreterPath": "python3.13",
+  "python.defaultInterpreterPath": "python3.14",
   "scm.diffDecorations": "none",
   "search.exclude": {
     "**/*.log": true,
